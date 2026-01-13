@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Complete redesign with refined dark theme, warm gold accents, and editorial aesthetic */
+:root {
+  --background: oklch(0.987 0.004 80);
+  --foreground: oklch(0.19 0.02 35);
+  --card: oklch(0.995 0.002 80);
+  --card-foreground: oklch(0.19 0.02 35);
+  --popover: oklch(0.995 0.002 80);
+  --popover-foreground: oklch(0.19 0.02 35);
+  --primary: oklch(0.5 0.14 78);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.955 0.01 80);
+  --secondary-foreground: oklch(0.28 0.02 35);
+  --muted: oklch(0.955 0.008 80);
+  --muted-foreground: oklch(0.5 0.015 35);
+  --accent: oklch(0.92 0.02 80);
+  --accent-foreground: oklch(0.24 0.02 35);
+  --destructive: oklch(0.58 0.21 25);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.9 0.01 80);
+  --input: oklch(0.9 0.01 80);
+  --ring: oklch(0.5 0.14 78);
+  --chart-1: oklch(0.62 0.19 155);
+  --chart-2: oklch(0.58 0.17 25);
+  --chart-3: oklch(0.5 0.14 78);
+  --chart-4: oklch(0.6 0.13 280);
+  --chart-5: oklch(0.62 0.12 200);
+  --radius: 0.5rem;
+  --sidebar: oklch(0.98 0.006 80);
+  --sidebar-foreground: oklch(0.19 0.02 35);
+  --sidebar-primary: oklch(0.5 0.14 78);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.935 0.02 80);
+  --sidebar-accent-foreground: oklch(0.24 0.02 35);
+  --sidebar-border: oklch(0.9 0.01 80);
+  --sidebar-ring: oklch(0.58 0 0);
+
+  /* Custom brand colors */
+  --income: oklch(0.62 0.19 155);
+  --expense: oklch(0.58 0.17 25);
+  --savings: oklch(0.52 0.16 250);
+}
+
+.dark {
+  --background: oklch(0.12 0.01 60);
+  --foreground: oklch(0.94 0.01 80);
+  --card: oklch(0.16 0.015 60);
+  --card-foreground: oklch(0.94 0.01 80);
+  --popover: oklch(0.16 0.015 60);
+  --popover-foreground: oklch(0.94 0.01 80);
+  --primary: oklch(0.74 0.16 78);
+  --primary-foreground: oklch(0.12 0.01 60);
+  --secondary: oklch(0.22 0.015 60);
+  --secondary-foreground: oklch(0.94 0.01 80);
+  --muted: oklch(0.22 0.015 60);
+  --muted-foreground: oklch(0.68 0.02 80);
+  --accent: oklch(0.26 0.02 60);
+  --accent-foreground: oklch(0.94 0.01 80);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.26 0.015 60);
+  --input: oklch(0.22 0.015 60);
+  --ring: oklch(0.74 0.16 78);
+  --chart-1: oklch(0.68 0.2 155);
+  --chart-2: oklch(0.64 0.2 25);
+  --chart-3: oklch(0.74 0.16 78);
+  --chart-4: oklch(0.68 0.14 280);
+  --chart-5: oklch(0.68 0.14 200);
+  --sidebar: oklch(0.15 0.015 60);
+  --sidebar-foreground: oklch(0.94 0.01 80);
+  --sidebar-primary: oklch(0.74 0.16 78);
+  --sidebar-primary-foreground: oklch(0.12 0.01 60);
+  --sidebar-accent: oklch(0.22 0.015 60);
+  --sidebar-accent-foreground: oklch(0.94 0.01 80);
+  --sidebar-border: oklch(0.26 0.015 60);
+  --sidebar-ring: oklch(0.46 0 0);
+
+  --income: oklch(0.68 0.2 155);
+  --expense: oklch(0.64 0.2 25);
+  --savings: oklch(0.62 0.16 250);
+}
+
+@theme inline {
+  --font-sans: "DM Sans", "DM Sans Fallback", system-ui;
+  --font-serif: "Playfair Display", "Playfair Display Fallback", Georgia;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-income: var(--income);
+  --color-expense: var(--expense);
+  --color-savings: var(--savings);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* Custom utility classes for distinctive styling */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-in {
+    animation: animate-in 0.4s ease-out;
+  }
+
+  .animate-in-delay-1 {
+    animation: animate-in 0.4s ease-out 0.1s both;
+  }
+
+  .animate-in-delay-2 {
+    animation: animate-in 0.4s ease-out 0.2s both;
+  }
+
+  .animate-in-delay-3 {
+    animation: animate-in 0.4s ease-out 0.3s both;
+  }
+
+  @keyframes animate-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .glass {
+    @apply bg-card/80 backdrop-blur-xl;
+  }
+
+  .grain {
+    position: relative;
+  }
+
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+
+  .number-display {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+}
