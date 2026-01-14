@@ -58,7 +58,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${dmSans.variable} ${playfair.variable} ${jetbrains.variable} font-sans antialiased`}>
+      <body className={`${dmSans.variable} ${playfair.variable} ${jetbrains.variable} font-sans antialiased flex justify-center`}>
         <ThemeProvider>
           <BudgetProvider>{children}</BudgetProvider>
         </ThemeProvider>
